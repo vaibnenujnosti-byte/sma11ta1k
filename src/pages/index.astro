@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+import { site, categories, fmt } from '../config';
+const all = (await getCollection('posts')).filter(p => !p.data.draft).sort((a, b) => +b.data.date - +a.data.date);
+const pinned = all.find(p => p.data.pinned);
+const rest = all.filter(p => p !== pinned);
+---
+<Base title={site.name} active="home">
+  {pinned && (
+    <div class="pin">
+      <a class="cover" href={`/p/${pinned.id}/`} style={`--a:135deg`}>
+        <span class="badge">Закреплено</span>
+        <span class="t">{pinned.data.coverText ?? pinned.data.title}</span>
+      </a>
+      <div class="meta" style="margin-top:14px"><em>{categories[pinned.data.category].name}</em><span>{fmt(pinned.data.date)}</span></div>
+      <h1><a href={`/p/${pinned.id}/`}>{pinned.data.title}</a></h1>
+      <p>{pinned.data.description}</p>
+    </div>
+  )}
+  <div class="h">Свежие посты</div>
+  {rest.length ? rest.map(p => <PostRow post={p} />) : <div class="empty">Пока здесь пусто.</div>}
+</Base>

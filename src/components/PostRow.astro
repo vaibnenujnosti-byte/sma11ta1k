@@ -1,0 +1,13 @@
+---
+import { categories, fmt } from '../config';
+const { post } = Astro.props;
+const d = post.data;
+---
+<a class="post" href={`/p/${post.id}/`}>
+  <div>
+    <div class="meta"><em>{categories[d.category].name}</em><span>{fmt(d.date)}</span></div>
+    <h2>{d.title}</h2>
+    <p>{d.description}</p>
+  </div>
+  <div class="th" style={`--a:${d.angle}deg`}></div>
+</a>

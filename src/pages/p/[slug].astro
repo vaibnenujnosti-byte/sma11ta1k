@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categories, fmt } from '../../config';
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter(p => !p.data.draft);
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.title} description={d.description} active={d.category}>
+  <a class="back" href="/">← Назад</a>
+  <article class="art">
+    <div class="meta"><em>{categories[d.category].name}</em><span>{fmt(d.date)}</span></div>
+    <h1>{d.title}</h1>
+    {d.audio && <audio controls preload="none" src={d.audio}></audio>}
+    <div class="body"><Content /></div>
+  </article>
+</Base>
