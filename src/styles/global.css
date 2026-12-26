@@ -43,3 +43,8 @@ audio{width:100%;margin-top:18px}
 @media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px 50px}
 .side{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.side h6{display:none}.side a{flex:none;padding:6px 14px}.side b{display:none}
 .in{padding:10px 14px;gap:10px}.post{grid-template-columns:1fr 100px;gap:12px}}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.hub a{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:16px;border-radius:14px;background:var(--panel)}
+.hub a:hover{outline:2px solid var(--acc)}
+.hub b{grid-row:span 2;align-self:center;font-size:24px;color:var(--acc)}
+.hub span{font-weight:700}.hub small{color:var(--mute)}

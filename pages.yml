@@ -1,0 +1,39 @@
+media:
+  - name: images
+    label: Фото
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+  - name: audio
+    label: Аудио
+    input: public/audio
+    output: /audio
+    extensions: [mp3, m4a, ogg, wav]
+content:
+  - name: posts
+    label: Записи
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [title, category, date, pinned, draft]
+      primary: title
+    fields:
+      - { name: title, label: Заголовок, type: string, required: true }
+      - { name: description, label: Краткое описание, type: string, required: true }
+      - { name: date, label: Дата, type: date, required: true }
+      - name: category
+        label: Рубрика
+        type: select
+        required: true
+        options:
+          values:
+            - { value: mysli, label: Мысли }
+            - { value: teksty, label: Тексты }
+            - { value: muzyka, label: Музыка }
+            - { value: stati, label: Статьи }
+      - { name: pinned, label: Закрепить, type: boolean }
+      - { name: draft, label: Черновик, type: boolean }
+      - { name: audio, label: Аудио, type: file, options: { media: audio } }
+      - { name: angle, label: Угол градиента обложки, type: number }
+      - { name: coverText, label: Текст на обложке, type: string }
+      - { name: body, label: Текст, type: rich-text, options: { media: images } }
